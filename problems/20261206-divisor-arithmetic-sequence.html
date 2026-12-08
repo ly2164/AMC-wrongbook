@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>AMC 8 错题精讲 · 因数与等差数列</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root{
+    --ink:#1a2332; --sub:#5a6b80; --line:#e3e8ef; --accent:#2563eb;
+    --accent-soft:#eff4ff; --warn:#b45309; --warn-soft:#fffbeb;
+    --ok:#047857; --ok-soft:#ecfdf5; --code-bg:#f6f8fb;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink); line-height:1.75; margin:0; padding:0;
+    background:#fff;
+  }
+  .page{max-width:820px; margin:0 auto; padding:56px 48px 80px;}
+  .kicker{font-size:13px; letter-spacing:.14em; color:var(--accent); font-weight:700; text-transform:uppercase;}
+  h1{font-size:30px; margin:8px 0 4px; letter-spacing:-.01em;}
+  .lede{color:var(--sub); font-size:15px; margin:0 0 28px;}
+  hr{border:none; border-top:1px solid var(--line); margin:36px 0;}
+  h2{font-size:21px; margin:38px 0 14px; padding-left:12px; border-left:4px solid var(--accent);}
+  h3{font-size:17px; margin:26px 0 10px; color:#243b53;}
+  p{margin:10px 0;}
+  blockquote{
+    margin:18px 0; padding:14px 18px; background:var(--accent-soft);
+    border-left:4px solid var(--accent); border-radius:0 8px 8px 0; font-size:15px;
+  }
+  .warn{background:var(--warn-soft); border-left-color:var(--warn);}
+  .warn strong{color:var(--warn);}
+  .ok{background:var(--ok-soft); border-left-color:var(--ok);}
+  table{border-collapse:collapse; width:100%; margin:16px 0; font-size:14.5px;}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top;}
+  th{background:#f7f9fc; font-weight:600;}
+  code{background:var(--code-bg); padding:2px 6px; border-radius:5px; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:.9em;}
+  .prob{border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:20px 0; background:#fff;}
+  .prob .tag{display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--accent);
+    border-radius:20px; padding:3px 12px; margin-bottom:10px;}
+  .prob .tag.t2{background:#7c3aed;} .prob .tag.t3{background:#0891b2;}
+  .prob .tag.t4{background:#db2777;} .prob .tag.t5{background:#dc2626;}
+  .stars{color:#f59e0b; letter-spacing:2px;}
+  .prob .form{
+    display:inline-block; font-size:12px; font-weight:600; color:var(--sub);
+    background:#f1f5f9; border:1px solid var(--line); border-radius:6px;
+    padding:2px 9px; margin-left:4px;
+  }
+  /* ---- 官方答案引用条（v2.6 起必填）---- */
+  .official{
+    margin:14px 0 0; padding:12px 16px; font-size:14px;
+    background:#f7f9fc; border:1px solid var(--line); border-left:4px solid #64748b;
+    border-radius:0 8px 8px 0; word-break:break-all;
+  }
+  .official a{color:var(--accent); font-weight:600; text-decoration:none;}
+  .official a:hover{text-decoration:underline;}
+  details{margin-top:14px; border-top:1px dashed var(--line); padding-top:12px;}
+  summary{cursor:pointer; font-weight:600; color:var(--accent); font-size:14.5px;}
+  details[open] summary{margin-bottom:8px;}
+  .ans{background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:10px 14px; margin:10px 0;}
+  .card{
+    border:2px solid var(--accent); border-radius:14px; padding:20px 24px; margin:24px 0;
+    background:linear-gradient(180deg,#f7faff,#fff);
+  }
+  .card h3{margin-top:0; color:var(--accent);}
+  ol li,ul li{margin:6px 0;}
+  .footer{margin-top:44px; color:var(--sub); font-size:13px; text-align:center; border-top:1px solid var(--line); padding-top:16px;}
+  .hint{font-size:13.5px; color:var(--sub); font-style:italic;}
+  .meta{
+    margin:16px 0 6px; padding:12px 16px; background:#f7f9fc;
+    border:1px solid var(--line); border-radius:10px;
+    display:flex; flex-wrap:wrap; gap:8px 26px; font-size:14px;
+  }
+  .meta .item{display:flex; gap:6px; align-items:baseline;}
+  .meta .k{color:var(--sub);}
+  .meta .v{color:var(--ink); font-weight:600;}
+  /* ---- 顶部返回导航 ---- */
+  .topbar{
+    position:sticky; top:0; z-index:20; margin:-56px -48px 24px;
+    padding:12px 48px; background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .back-home{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 14px; border-radius:8px; text-decoration:none;
+    background:var(--accent); color:#fff; font-size:13.5px; font-weight:600;
+    transition:opacity .15s;
+  }
+  .back-home:hover{opacity:.85;}
+  .pager{display:flex; gap:8px;}
+  .pager a{
+    padding:7px 14px; border-radius:8px; text-decoration:none; font-size:13.5px; font-weight:600;
+    border:1px solid var(--line); color:var(--sub); background:#fff;
+  }
+  .pager a.disabled{opacity:.35; pointer-events:none;}
+  .pager a:hover{border-color:var(--accent); color:var(--accent);}
+  /* ---- v2.9 done 勾选（练习完成状态） ---- */
+  .prob .done{float:right; cursor:pointer; font-size:16px; font-weight:800; letter-spacing:.08em;
+    color:#64748b; user-select:none; display:flex; align-items:center; gap:8px; margin-left:10px;}
+  .prob .done input{width:19px; height:19px; accent-color:#16a34a; cursor:pointer;}
+  .prob .done:hover{color:#16a34a;}
+  .prob.is-done{border-color:#16a34a; background:#f0fdf4;}
+  .prob.is-done .tag{box-shadow:0 0 0 2px #16a34a inset;}
+  .done-progress{margin:14px 0 4px; padding:8px 14px; border:1px dashed #16a34a; border-radius:10px;
+    font-size:13px; font-weight:700; color:#15803d; background:#f0fdf4; display:inline-block;}
+  .done-progress.all-done{border-style:solid; background:#dcfce7;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="topbar">
+    <a class="back-home" href="../amc8/2017AMC8.html">← 返回 2017AMC8</a>
+    <div class="pager">
+      <a href="20261206-inscribed-semicircle-radius.html">‹ 上一题：内切半圆半径</a>
+      <a href="20261206-calls-inclusion-exclusion.html">下一题：电话与容斥 ›</a>
+    </div>
+  </nav>
+
+  <div class="kicker">AMC 8 · 错题精讲</div>
+  <h1>每天一小时、每英里整数分钟：在 60 的因数里找等差四元组</h1>
+  <div class="meta">
+    <div class="item"><span class="k">日期：</span><span class="v">20261206</span></div>
+    <div class="item"><span class="k">成员：</span><span class="v">YC</span></div>
+    <div class="item"><span class="k">题目：</span><span class="v">2017AMC8(23)</span></div>
+    <div class="item"><span class="k">知识点：</span><span class="v">Factors and Arithmetic Sequence</span></div>
+  </div>
+  <p class="lede">每天走 $60$ 分钟，每英里用时必须是 $60$ 的因数；四天用时成公差 $5$ 的等差数列，唯一的四项是 $5,10,15,20$，总里程 $12+6+4+3=25$。</p>
+
+  <hr>
+
+  <h2>一、错题原题</h2>
+  <blockquote>
+    Each day for four days, Linda traveled for one hour at a speed that resulted in her traveling one mile in an integer number of minutes. Each day after the first, her speed decreased so that the number of minutes to travel one mile increased by $5$ minutes over the preceding day. Each of the four days, her distance traveled was also an integer number of miles. What was the total number of miles for the four trips?　(A) $21$　(B) $23$　(C) $25$　(D) $27$　(E) $30$
+  </blockquote>
+  <p><strong>中文翻译</strong>：Linda 连续四天每天步行 $1$ 小时，且每天「走 $1$ 英里所用的分钟数」都是整数。从第二天起速度变慢，每英里用时比前一天多 $5$ 分钟；每天走过的英里数也都是整数。四天一共走了多少英里？　(A) $21$　(B) $23$　(C) $25$　(D) $27$　(E) $30$</p>
+  <!-- v2.6 起必填：官方答案条。URL 规则见 SKILL.md 第 3.1 节；撰写前必须先核对官方答案 -->
+  <p class="official">
+    📌 <strong>官方答案（LIVE by Po-Shen Loh）</strong>：
+    <a href="https://live.poshenloh.com/past-contests/amc8/2017/problem/23" target="_blank" rel="noopener">https://live.poshenloh.com/past-contests/amc8/2017/problem/23</a><br>
+    官方给出的正确选项为 <strong>(C) 25</strong>，本站解析与之一致。
+  </p>
+
+  <hr>
+
+  <h2>二、错误原因诊断</h2>
+  <table>
+    <tr><th>常见错误</th><th>错在哪</th></tr>
+    <tr><td><code>答 (A) 21</code></td><td>把「每英里分钟数」当成「每小时英里数」，列出 $5,10,15,20$ 后直接相加得 $50$，再随意折半到 $21$。分钟数与里程是<strong>倒数关系</strong>，不是同一个量。</td></tr>
+    <tr><td><code>答 (E) 30</code></td><td>只找到 $5,10,15,20$，却算成 $60/5+60/10+60/15+60/20=12+6+4+3=25$ 之后又加总到 $30$；或漏掉 $60/15=4$ 的小数错误。</td></tr>
+    <!-- 按需增删行 -->
+  </table>
+  <blockquote class="warn">
+    <strong>根本问题</strong>：没有把「整数分钟/英里」翻译成「$60$ 的因数」，也没有枚举验证等差数列的唯一性。
+  </blockquote>
+
+  <hr>
+
+  <h2>三、正确解法</h2>
+  <blockquote class="ok" style="margin:0 0 1.1rem 0">
+    <strong>与官方解法同源</strong>：本站方案一与官网 <a href="https://live.poshenloh.com/past-contests/amc8/2017/problem/23" target="_blank" rel="noopener">2017AMC8(23)</a> 的书面解答一致——每天 $60$ 分钟，每英里分钟数必须是 $60$ 的因数；公差 $5$ 的唯一四项等差数列是 $5,10,15,20$，总里程 $25$。本站增量是补上唯一性枚举表。
+  </blockquote>
+  <h3>方法一：因数枚举（官方思路，推荐）</h3>
+  <p><strong>第 1 步 · 翻译成因数。</strong> 每天走 $60$ 分钟，若每英里用时 $d$ 分钟，则当天里程 $=\frac{60}{d}$ 必须为整数，故 $d\mid 60$。</p>
+  <p><strong>第 2 步 · 列出 $60$ 的全部因数。</strong> $$1,2,3,4,5,6,10,12,15,20,30,60.$$</p>
+  <p><strong>第 3 步 · 找公差 $5$ 的四项等差数列。</strong> 从上表检查：只有 $5,10,15,20$ 四项同时满足相邻差 $5$ 且都是因数。（$1,6,11,16$ 中 $11,16$ 不是因数；$10,15,20,25$ 中 $25$ 不是因数。）</p>
+  <p><strong>第 4 步 · 求总里程。</strong> $$\frac{60}{5}+\frac{60}{10}+\frac{60}{15}+\frac{60}{20}=12+6+4+3=25.$$</p>
+  <blockquote class="ok"><strong>答案：(C) $25$。</strong></blockquote>
+  <h3>方法二：穷举验证（交叉验证）</h3>
+  <p>把 $12$ 个因数按从小到大排，逐个作为起点 $d_1$，检查 $d_1+5,d_1+10,d_1+15$ 是否都在集合中：</p>
+  <ul>
+    <li>$d_1=1$：需 $6,11,16$，$11,16$ 缺失；</li>
+    <li>$d_1=2$：需 $7,12,17$，$7,17$ 缺失；</li>
+    <li>$d_1=3$：需 $8,13,18$，都缺；</li>
+    <li>$d_1=4$：需 $9,14,19$，都缺；</li>
+    <li>$d_1=5$：需 $10,15,20$，全在 ✓；</li>
+    <li>$d_1\ge6$：$d_1+15\ge21$，而 $60$ 的因数中 $\ge21$ 的只有 $30,60$，无法凑出三项。</li>
+  </ul>
+  <p>故起点唯一，$25$ 唯一。</p>
+  <blockquote class="ok"><strong>验证技巧</strong>：① $12+6+4+3=25$ 落在选项 (C) ✓；② 四天速度依次 $12,6,4,3$ 英里/小时，确实递减 ✓；③ 每英里分钟 $5\to10\to15\to20$ 公差恒为 $5$ ✓。</blockquote>
+  <hr>
+
+  <h2>四、知识内核提炼</h2>
+  <blockquote>
+    <strong>核心知识点</strong>：「一小时走整数英里且每英里整数分钟」$\Rightarrow$ 每英里分钟数必须是 $60$ 的因数；问题化为在因数集合中找等差四元组。
+  </blockquote>
+  <p>必须掌握的要点：</p>
+  <ol>
+    <li>里程 $=\frac{\text{总时间}}{\text{每英里时间}}$，二者互为倒数关系，别把分钟数当里程。</li>
+    <li>$60$ 的因数共 $12$ 个，手工枚举完全可行，不必解复杂方程。</li>
+    <li>公差固定为 $5$，起点一旦确定，整条数列确定；唯一性靠枚举排除。</li>
+    <li>速度「变慢」$\Leftrightarrow$ 每英里用时「变长」，题目用后者描述，读题要对齐方向。</li>
+  </ol>
+  <hr>
+
+  <h2>五、举一反三：5 道进阶练习（由易到难 · 形式各异）</h2>
+  <div class="prob">
+    <span class="tag">第 1 题 · 换总时长</span> <span class="stars">★</span> <span class="form">形式｜同构换数</span>
+    <p>每天走 $120$ 分钟，每英里用时仍按公差 $5$ 递增且都是整数、每天里程整数。求四天总里程。</p>
+    <details>
+      <summary>👉 点击查看解析</summary>
+      <div class="ans">答：<strong>$50$ 英里</strong></div>
+      <p>$d$ 必须整除 $120$。因数中公差 $5$ 的四项仍只有 $5,10,15,20$（$25\nmid120$）。总里程 $=120/5+120/10+120/15+120/20=24+12+8+6=50$。</p>
+      <p class="hint">要点：总时长翻倍，里程也翻倍，但「因数等差数列」的结构不变。</p>
+    </details>
+  </div>
+
+  <div class="prob">
+    <span class="tag t2">第 2 题 · 公差改为 1</span> <span class="stars">★★</span> <span class="form">形式｜换约束参数</span>
+    <p>每天 $120$ 分钟，每英里用时公差为 $1$，且第一天用时 $2$ 分钟。求四天总里程。</p>
+    <details>
+      <summary>👉 点击查看解析</summary>
+      <div class="ans">答：<strong>$154$ 英里</strong></div>
+      <p>用时数列 $2,3,4,5$，均为 $120$ 的因数。里程 $=60+40+30+24=154$。</p>
+      <p class="hint">要点：公差改变后，起点由「唯一可行」变成「题目给定」；仍要逐个检查因数条件。</p>
+    </details>
+  </div>
+
+  <div class="prob">
+    <span class="tag t3">第 3 题 · 反求用时数列</span> <span class="stars">★★★</span> <span class="form">形式｜逆向求未知量</span>
+    <p>每天 $60$ 分钟、公差 $5$，四天共走 $25$ 英里。求四天的每英里用时。</p>
+    <details>
+      <summary>👉 点击查看解析</summary>
+      <div class="ans">答：<strong>$5,10,15,20$ 分钟</strong></div>
+      <p>设用时 $d,d+5,d+10,d+15$，则 $\frac{60}{d}+\frac{60}{d+5}+\frac{60}{d+10}+\frac{60}{d+15}=25$。在 $60$ 的因数中试 $d=5$：$12+6+4+3=25$ ✓；其余起点由方法二的唯一性排除。</p>
+      <p class="hint">要点：逆向题仍靠因数枚举兜底，不要硬解分式方程。</p>
+    </details>
+  </div>
+
+  <div class="prob">
+    <span class="tag t4">第 4 题 · 通式</span> <span class="stars">★★★★</span> <span class="form">形式｜一般化证明</span>
+    <p>设每天总时间 $T$ 分钟，每英里用时 $d_1,d_1+k,d_1+2k,d_1+3k$ 均为 $T$ 的因数。写出总里程表达式，并说明为何必须先枚举因数。</p>
+    <details>
+      <summary>👉 点击查看解析</summary>
+      <div class="ans">答：<strong>总里程 $=T\sum_{i=0}^{3}\frac{1}{d_1+ik}$；枚举是必要步骤</strong></div>
+      <p>每天里程 $T/(d_1+ik)$，求和即得。由于 $d_1$ 必须使四项都整除 $T$，而整除性无法仅由 $T,k$ 代数解出（是离散条件），只能枚举 $T$ 的因数。</p>
+      <p class="hint">要点：<strong>整除是离散约束</strong>，通式只能写结构，具体解必须回到因数表。</p>
+    </details>
+  </div>
+
+  <div class="prob">
+    <span class="tag t5">第 5 题 · 不存在的情形</span> <span class="stars">★★★★★</span> <span class="form">形式｜边界/存在性判定</span>
+    <p>若每天仍为 $60$ 分钟，但公差改为 $4$，是否存在满足条件的四天？证明你的结论。</p>
+    <details>
+      <summary>👉 点击查看解析</summary>
+      <div class="ans">答：<strong>不存在</strong></div>
+      <p>$60$ 的因数为 $1,2,3,4,5,6,10,12,15,20,30,60$。检查所有起点：$1\to5,9,13$（$9,13$ 非因数）；$2\to6,10,14$（$14$ 非因数）；$3\to7,11,15$（$7,11$ 非因数）；$4\to8,12,16$（$8,16$ 非因数）；$5\to9,13,17$（全非）；$6\to10,14,18$（非）；更大起点加 $12$ 后超出可用因数。故无解。</p>
+      <p class="hint">要点：<strong>先证无解再省去计算</strong>；这是因数枚举题常见的边界陷阱。</p>
+    </details>
+  </div>
+  <hr>
+
+  <h2>六、方法总结卡片（贴在错题本上）</h2>
+  <div class="card">
+    <h3>因数等差数列 15 秒决策卡</h3>
+    <ol>
+      <li>把「每英里整数分钟 + 每天整数里程」翻译成「分钟数是总时间的因数」。</li>
+      <li>列出总时间 $T$ 的全部因数（本题 $60$ 共 $12$ 个）。</li>
+      <li>在因数表里找公差为 $k$ 的四项等差数列，逐起点检查唯一性。</li>
+      <li>总里程 $=\sum T/d_i$，逐项算完相加。</li>
+    </ol>
+    <p style="text-align:center; font-weight:700; color:var(--accent); margin-bottom:0;">
+      口诀：「分钟当因数，列出十二个；公差五步走，唯五十一二十；六十除以它，相加得廿五」。
+    </p>
+  </div>
+  <div class="footer">
+    <a class="back-home" href="../index.html" style="margin-bottom:14px;">← 返回题库首页</a>
+    <div>AMC 8 错题精讲 · 因数与等差数列 &nbsp;|&nbsp; 生成于 2026-12-08</div>
+  </div>
+</div>
+<script id="done-progress-js">
+/* v2.9 练习题 done 勾选：localStorage 按 pathname+题序持久化，无后端依赖 */
+(function(){
+  var probs = Array.prototype.slice.call(document.querySelectorAll('.prob'));
+  if(!probs.length) return;
+  var KEY = 'amc-done:' + location.pathname;
+  var state = {};
+  try{ state = JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ state = {}; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  var bar = document.createElement('div');
+  bar.className = 'done-progress';
+  function refresh(){
+    var n = probs.filter(function(p){ return p.classList.contains('is-done'); }).length;
+    bar.textContent = '✅ 完成进度：' + n + ' / ' + probs.length;
+    bar.classList.toggle('all-done', n === probs.length);
+  }
+  probs.forEach(function(p, i){
+    var lab = document.createElement('label');
+    lab.className = 'done';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!state[i];
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(' DONE'));
+    p.insertBefore(lab, p.firstChild);
+    cb.addEventListener('change', function(){
+      p.classList.toggle('is-done', cb.checked);
+      if(cb.checked){ state[i] = 1; } else { delete state[i]; }
+      save(); refresh();
+    });
+    p.classList.toggle('is-done', cb.checked);
+  });
+  var h2s = document.querySelectorAll('h2'), sec = null;
+  for(var k = 0; k < h2s.length; k++){
+    if(h2s[k].textContent.indexOf('举一反三') > -1){ sec = h2s[k]; break; }
+  }
+  if(sec && sec.parentNode) sec.parentNode.insertBefore(bar, sec.nextSibling);
+  else document.querySelector('.page').appendChild(bar);
+  refresh();
+})();
+</script>
+</body>
+</html>
